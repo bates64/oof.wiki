@@ -116,6 +116,8 @@ Creates a new observable Value with an initial value of `initialValue`.
 A **Changeable** form of `parent[property]`. Will be `set` whenever `parent` or `property` change,
 provided they are `Changeable`s. If either is undefined or null, it will be set to `null`.
 
+References work very well with arrays.
+
 ```js
 const foo = new oof.Changeable()
 const ref = new oof.Reference({ foo }, 'foo') // like ({ foo })['foo']
