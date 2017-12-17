@@ -62,7 +62,8 @@ this method - the default behaviour does nothing.
 ---
 
 ## Changeable
-**extended by [Value](#value), [Reference](#reference), [Computed](#computed)**. 
+**extended by [Value](#value), [Reference](#reference), [Computed](#computed)**
+
 Changeables are essentially observable types. They have a `value` and a set of `listeners`. You can
 listen for changes to a Changeable by calling its `onChange(callback)` method. You can also directly
 set its value by calling `set(newValue)`.
@@ -88,7 +89,8 @@ Sets the value of this Changeable to `newValue` and calls any `onChange` listene
 ---
 
 ## Value
-**extends [Changeable](#changeable)** 
+**extends [Changeable](#changeable)**
+
 Just a **Changeable** with an initial value. These are fairly simple and easy to understand
 with a single example:
 
@@ -109,7 +111,8 @@ Creates a new observable Value with an initial value of `initialValue`.
 ---
 
 ## Reference
-**extends [Changeable](#changeable)** 
+**extends [Changeable](#changeable)**
+
 A **Changeable** form of `parent[property]`. Will be `set` whenever `parent` or `property` change,
 provided they are `Changeable`s. If either is undefined or null, it will be set to `null`.
 
@@ -135,6 +138,7 @@ Forces an update to `this.value`.
 
 ## Computed
 **extends [Changeable](#changeable)**
+
 A simple "computed" value. Computeds depend on other changeables;
 when any of the computed's changeable dependencies change, it immediately updates
 its value. This value is computed according to the given callback
