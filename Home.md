@@ -4,8 +4,9 @@
 ```js
 window.oof = {
   version: String,
-  usingMorphdom: Boolean, // true is `window.morphdom` is present
+  usingMorphdom: Boolean, // true if `window.morphdom` is present
 
+  // classes - see below
   El, Changeable, Value, Reference, Computed, Dictionary
 }
 ```
@@ -40,7 +41,8 @@ Mounts the element `El` to CSS selector `selector` and sets up state for it. Wil
 immediately to figure out initial state. Both arguments are optional.
 
 * **selector** should be a CSS selector of where you want to mount your component. If you don't provide
-  it, you will have to manually render your component.
+  it, you will have to manually render your component. Keep in mind that this selector should be for
+  the **parent** and the new element will be appended as a child to the parent.
 * **opts** is an object of options that will be passed to the El's `init()` method. Use it for
   per-instance options.
 
