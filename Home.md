@@ -6,6 +6,9 @@ window.oof = {
   version: String,
   usingMorphdom: Boolean, // true if `window.morphdom` is present
 
+  // convenience function for quickly extending El and instancing it
+  mini(selector, renderFn, initialState) { ... },
+
   // classes - see below
   El, Changeable, Value, Reference, Computed, Dictionary
 }
