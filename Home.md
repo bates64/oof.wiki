@@ -9,8 +9,13 @@ window.oof = {
   // convenience function for quickly extending El and instancing it
   mini(selector, renderFn, initialState) { ... },
 
-  // classes - see below
-  El, Changeable, Value, Reference, Computed, Dictionary
+  // see below
+  El,
+  EventEmitter,
+  Changeable,
+  Value, Reference, Computed,
+  Dictionary, List,
+  elList,
 }
 ```
 
@@ -66,7 +71,29 @@ this method - the default behaviour does nothing.
 
 ---
 
+## EventEmitter
+**extended by [Changeable](#changeable)**
+
+A simple EventEmitter. You can listen for events, emit events, and remove listeners.
+
+```js
+const dog = new oof.EventEmitter()
+
+dog.on('bark', () => console.log('Woof!!'))
+dog.emit('bark') // 'Woof!!'
+```
+
+#### on(event, listenerFn) -> { remove() }
+Will call `listenerFn(...data)` whenever `event` is emitted. You can remove this
+event listener by calling the `remove` method on the return object.
+
+#### emit(event, ...data)
+Calls every `listenerFn(...data)` for `event`.
+
+---
+
 ## Changeable
+**extends [EventEmitter](#eventemitter)**  
 **extended by [Value](#value), [Reference](#reference), [Computed](#computed)**
 
 Changeables are essentially observable types. They have a `value` and a set of `listeners`. You can
@@ -91,6 +118,8 @@ Will call `listener(newValue)` whenever `this.set` is called.
 #### Changeable#set(_any_ newValue)
 Sets the value of this Changeable to `newValue` and calls any `onChange` listeners with the new value.
 
+#### inherits #on, #emit
+
 ---
 
 ## Value
@@ -111,7 +140,7 @@ foo.set(26)
 #### new Value(_any_ initialValue)
 Creates a new observable Value with an initial value of `initialValue`.
 
-#### inherits #set, #onChange
+#### inherits #set, #on, #emit
 
 ---
 
@@ -139,7 +168,7 @@ See description above. Equivalent to `parent[property]`, but Changeable.
 #### Reference#update()
 Forces an update to `this.value`.
 
-#### inherits #set, #onChange
+#### inherits #set, #on, #emit
 
 ---
 
@@ -176,11 +205,12 @@ name.set('Liam') // logs "Welcome, Liam"
 #### Computed#update()
 Forces an update to `this.value`.
 
-#### inherits #set, #onChange
-
+#### inherits #set, #on, #emit
 ---
 
 ## Dictionary
+**deprecated**
+
 Just like a normal object, except it emits `onPropertyChange` whenever a property
 is set on it. Works via `Proxy`, so you can just pretend it's a normal object:
 
@@ -200,3 +230,80 @@ Like `Changeable#onChange` - will call `listener(key, newValue)` whenever a prop
 changed on this object.
 
 Call the returned `remove` function to redact the listener and no longer receive updates.
+
+---
+
+## List
+**extends [Changeable](#changeable)**
+
+A Changeable array. Has a `length` property and a raw `value` property for directly accessing the underlying array.
+
+```js
+const names = new oof.List([ 'James', 'John', 'Joe' ])
+
+names.on('change', newNames => {
+  console.log(newNames) // [ 'James', 'John', 'Joe', 'Sam' ]
+})
+
+names.push('Sam')
+```
+
+Events:
+* change (list) - whenever `this.value` changes
+* set (list) - whenever the entire list is set
+* update (index, element) - whenever an element at `index` is updated
+* push (element) - whenever an element is pushed to the end of the list
+* pop (element) - whenever `element` is removed from the end of the list
+* unshift (element) - whenever `element` is prepended to the front of the list
+* shift (element) - whenever `element` is removed from the front of the list
+
+#### @@iterator()
+Exactly the same as Array#@@iterator. Allows you to do:
+```js
+for (const element of new oof.List([ 1, 2, 3]) {
+  console.log(element)
+}
+```
+
+#### set(_array_ list)
+Same as Changeable#list, but it also emits `set (list)`.
+
+#### update(index, element)
+Performs `list[index] = element` and emits the `update (index, element)`.
+
+#### push(element)
+Same as Array#push. Emits `push (element)`.
+
+#### pop() -> any
+Same as Array#pop. Emits `pop (element)` and returns the element removed from the end of the list.
+
+#### unshift(element)
+Same as Array#unshift; adds `element` to the _beginning_ of the list. Emits `unshift (element)`.
+
+#### shift() -> any
+Same as Array#shift; removes the first element from the list. Emits `shift (element)` and returns the element removed.
+
+#### inherits #on, #emit
+
+---
+
+## elList(_string_ selector, _function_ renderItem, _array_ initialList = []) -> [List](#list)
+Creates a smart El for use with a single state value - an observable [List](#list). Will smartly
+update only the children it needs to when its list is modified.
+
+**renderItem** no longer renders
+your entire element (as El#render); it should return an HTMLElement for _item_ when passed `(item, list)`.
+
+```js
+const list = oof.elList('#list', item => {
+  const li = document.createElement('li')
+
+  li.appendChild(document.createTextNode(item))
+
+  return li
+}, [ 'foo', 'bar' ])
+
+list.push('baz')
+```
+
+You should always use elList if you are iterating over a list of elements to render. See the [list example](https://heyitsmeuralex.github.io/oof/examples/list).
