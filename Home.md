@@ -102,6 +102,9 @@ set its value by calling `set(newValue)`.
 
 The best way to understand these are to look at [Values](#value).
 
+Events:
+* change (newValue) - whenever `this.value` changes
+
 #### static Changeable.valueOf(_any_ object)
 If the given object is a Changeable, this gets its value. 
 Otherwise, it just returns the object. This is handy when you're making
@@ -112,11 +115,8 @@ Creates a new Changeable with the initial value _undefined_. Changeables are pre
 useless on their own, so it is recommended you either extend it or use a superclass
 of it instead, like [Value](#value) or [Reference](#reference).
 
-#### Changeable#onChange(_function_ listener)
-Will call `listener(newValue)` whenever `this.set` is called.
-
 #### Changeable#set(_any_ newValue)
-Sets the value of this Changeable to `newValue` and calls any `onChange` listeners with the new value.
+Sets the value of this Changeable to `newValue`. Emits `change (newValue)`.
 
 #### inherits #on, #emit
 
