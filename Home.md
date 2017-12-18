@@ -65,7 +65,7 @@ error. It should return an HTMLElement based on the current state, which it is p
 
 * **changeables** is the current value of every [Changeable](#changeable) declared in the `El#init` method.
 
-It is recommended you use something like [el](https://github.com/heyitsmeuralex/el) to construct HTMLElements
+It is recommended you use something like [el](https://github.com/heyitsmeuralex/justel) to construct HTMLElements
 rather than doing it all yourself, but each to their own.
 
 #### El#destroy()
