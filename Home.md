@@ -65,6 +65,9 @@ error. It should return an HTMLElement based on the current state, which it is p
 
 * **changeables** is the current value of every [Changeable](#changeable) declared in the `El#init` method.
 
+It is recommended you use something like [el](https://github.com/heyitsmeuralex/el) to construct HTMLElements
+rather than doing it all yourself, but each to their own.
+
 #### El#destroy()
 Should perform cleanup operations, like `clearInterval`s and stuff. You don't have to overwrite
 this method - the default behaviour does nothing.
